@@ -1,0 +1,15 @@
+{
+  "name": "brew-haven-cafe",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "server-side"
+  ],
+  "scripts": {
+    "start": "npm --workspace brew-haven-cafe-server start",
+    "dev": "npm --workspace brew-haven-cafe-server run dev"
+  }
+}
