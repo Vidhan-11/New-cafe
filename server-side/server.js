@@ -12,13 +12,14 @@ const seedData = require("./seed-data");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || "0.0.0.0";
 const isProduction = process.env.NODE_ENV === "production";
 const adminUsername = process.env.ADMIN_USERNAME || "admin";
 const adminPassword = process.env.ADMIN_PASSWORD || "";
 const sessionSecret = process.env.SESSION_SECRET || "";
 const clientDirectory = path.join(__dirname, "..", "client-side");
-const databaseDirectory = path.join(__dirname, "data");
-const databasePath = path.join(databaseDirectory, "cafe.sqlite");
+const databasePath = process.env.DB_PATH || path.join(__dirname, "data", "cafe.sqlite");
+const databaseDirectory = path.dirname(databasePath);
 
 if (adminPassword.length < 12) {
   throw new Error("Set ADMIN_PASSWORD to a unique password with at least 12 characters.");
@@ -35,7 +36,7 @@ database.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     description TEXT NOT NULL,
-    price INTEGER NOT NULL CHECK (price > 0),
+    price INTEGER NOT NOT CHECK (price > 0),
     category TEXT NOT NULL,
     image_url TEXT NOT NULL DEFAULT '',
     featured INTEGER NOT NULL DEFAULT 0 CHECK (featured IN (0, 1))
@@ -237,9 +238,9 @@ app.get("/api/admin/session", (request, response) => {
   });
 });
 
-app.post("/api/admin/logout", requireAdmin, (request, response, next) => {
+app.post("/api/admin/logout", requireAdmin, (request, response) => {
   request.session.destroy((error) => {
-    if (error) return next(error);
+    if (error) throw error;
     response.clearCookie("brew-haven-admin", { httpOnly: true, sameSite: "strict", secure: isProduction });
     response.status(204).end();
   });
@@ -444,6 +445,6 @@ app.use((error, _request, response, next) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`Brew Haven Cafe is running at http://localhost:${port}`);
+app.listen(port, host, () => {
+  console.log(`Brew Haven Cafe is running at http://${host}:${port}`);
 });
