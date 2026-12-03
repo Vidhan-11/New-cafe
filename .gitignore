@@ -1,0 +1,5 @@
+server-side/node_modules/
+server-side/.env
+server-side/data/*.sqlite
+server-side/data/*.sqlite-shm
+server-side/data/*.sqlite-wal

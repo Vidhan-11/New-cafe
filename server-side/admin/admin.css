@@ -1,0 +1,48 @@
+.admin-page { min-height: 100vh; background: #261b18; }
+.admin-shell { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 70px; }
+.admin-header, .dashboard-heading, .admin-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.admin-header { margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid rgb(215 204 200 / 20%); }
+.admin-label { color: var(--amber); font-size: 9px; font-weight: 700; letter-spacing: 1.8px; }
+.admin-panel { margin: 18px 0; padding: 25px; border: 1px solid rgb(215 204 200 / 20%); border-radius: 6px; background: #3b2b26; }
+.login-panel { max-width: 500px; margin: 7vh auto; }
+.admin-panel h1, .dashboard-heading h1 { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(30px, 5vw, 42px); font-weight: 500; }
+.admin-panel > p:not(.eyebrow) { color: var(--cream); font-size: 12px; }
+.admin-section-heading { justify-content: flex-start; margin-bottom: 18px; }
+.admin-section-heading .eyebrow, .dashboard-heading .eyebrow { margin-bottom: 5px; }
+.admin-section-heading h2 { font-size: 29px; }
+.admin-form { display: grid; gap: 8px; }
+.admin-form label { margin-top: 5px; color: var(--cream); font-size: 11px; font-weight: 600; }
+.admin-form input:not([type="checkbox"]), .admin-form select, .admin-form textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgb(215 204 200 / 30%); border-radius: 3px; color: var(--text); background: #2b211e; font: inherit; font-size: 12px; }
+.admin-form textarea { resize: vertical; }
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { border-color: var(--amber); outline: 2px solid rgb(255 183 77 / 20%); }
+.admin-form input::placeholder { color: var(--muted); }
+.admin-form select option { color: var(--text); background: #2b211e; }
+.admin-form .button { justify-self: start; border: 0; cursor: pointer; }
+.admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.admin-span { grid-column: 1 / -1; }
+.admin-checkbox { display: flex; align-items: center; gap: 9px; }
+.admin-checkbox input { width: 16px; height: 16px; accent-color: var(--amber); }
+.admin-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 8px; }
+.admin-secondary-button, .admin-item-actions button { min-height: 38px; padding: 8px 12px; border: 1px solid rgb(215 204 200 / 35%); border-radius: 3px; color: var(--text); background: transparent; font: inherit; font-size: 11px; cursor: pointer; }
+.admin-secondary-button:hover, .admin-item-actions button:hover { border-color: var(--amber); color: var(--amber); }
+.admin-status { min-height: 20px; margin: 0 0 12px; color: var(--amber); font-size: 12px; }
+.admin-status[data-error="true"] { color: #ffaaa0; }
+.admin-form-hint { margin: 0; color: var(--amber); font-size: 10px; }
+.admin-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 10px; margin-top: 20px; }
+.admin-item { min-width: 0; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px; border: 1px solid rgb(215 204 200 / 15%); background: rgb(38 27 24 / 60%); }
+.admin-item-photo { width: 58px; height: 58px; border-radius: 3px; object-fit: cover; background: var(--coffee-light); }
+.admin-item h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 16px; overflow-wrap: anywhere; }
+.admin-item p { margin: 0 0 6px; color: var(--cream); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+.admin-item-meta { color: var(--amber) !important; }
+.admin-item-actions { grid-column: 1 / -1; display: flex; gap: 7px; }
+.admin-item-actions button { min-height: 32px; padding: 5px 9px; }
+.admin-item-empty { grid-column: 1 / -1; margin: 0; color: var(--cream); font-size: 11px; }
+
+@media (max-width: 560px) {
+  .admin-shell { width: min(100% - 22px, 940px); padding-top: 15px; }
+  .admin-header { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .admin-panel { padding: 19px 15px; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-span { grid-column: auto; }
+  .admin-section-heading h2 { font-size: 25px; }
+}

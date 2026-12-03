@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3E2723">
+  <title>Manage Cafe | Brew Haven Cafe</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+  <script src="/admin-assets/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="brand" href="/" aria-label="Brew Haven Cafe home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name">Brew Haven<span>C A F E</span></span>
+      </a>
+      <span class="admin-label">CONTENT MANAGER</span>
+    </header>
+
+    <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+
+    <section id="login-panel" class="admin-panel login-panel" aria-labelledby="login-title">
+      <p class="eyebrow">STAFF ACCESS</p>
+      <h1 id="login-title">Sign in to manage your cafe.</h1>
+      <p>Update menu products, gallery photos, and current offers.</p>
+      <form id="login-form" class="admin-form">
+        <label for="admin-username">Username</label>
+        <input id="admin-username" name="username" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">BREW HAVEN CAFE</p><h1 id="dashboard-title">Manage your content</h1></div>
+        <button id="logout-button" class="admin-secondary-button" type="button">Sign out</button>
+      </div>
+
+      <section class="admin-panel" aria-labelledby="products-title">
+        <div class="admin-section-heading"><div><p class="eyebrow">MENU</p><h2 id="products-title">Products & prices</h2></div></div>
+        <form id="products-form" class="admin-form admin-grid">
+          <label for="product-name">Product name</label>
+          <input id="product-name" name="name" maxlength="80" required>
+          <label for="product-price">Price (₹)</label>
+          <input id="product-price" name="price" type="number" min="1" max="1000000" step="1" required>
+          <label for="product-category">Category</label>
+          <select id="product-category" name="category" required>
+            <option value="coffee">Coffee</option>
+            <option value="dessert">Dessert</option>
+            <option value="bakery">Bakery</option>
+            <option value="meal">Sandwiches & meals</option>
+            <option value="cold">Cold beverages</option>
+          </select>
+          <label for="product-image">Image URL (optional)</label>
+          <input id="product-image" name="image_url" type="text" maxlength="500" placeholder="https://...">
+          <label class="admin-span" for="product-description">Description</label>
+          <textarea class="admin-span" id="product-description" name="description" rows="2" maxlength="300"></textarea>
+          <label class="admin-checkbox admin-span"><input name="featured" type="checkbox"> Feature on the home page</label>
+          <div class="admin-form-actions admin-span">
+            <button class="button button-primary" type="submit">Save product</button>
+            <button class="admin-secondary-button" type="reset">Clear form</button>
+          </div>
+          <p class="admin-form-hint admin-span" data-editing-label hidden>Editing an existing product. Clear the form to add a new one.</p>
+        </form>
+        <div id="products-list" class="admin-items" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="gallery-title">
+        <div class="admin-section-heading"><div><p class="eyebrow">PHOTOS</p><h2 id="gallery-title">Gallery</h2></div></div>
+        <form id="gallery-form" class="admin-form">
+          <label for="gallery-image">Image URL</label>
+          <input id="gallery-image" name="image_url" type="text" maxlength="500" placeholder="https://..." required>
+          <label for="gallery-alt">Image description (alt text)</label>
+          <input id="gallery-alt" name="alt_text" maxlength="180" required>
+          <label for="gallery-caption">Caption</label>
+          <input id="gallery-caption" name="caption" maxlength="120" required>
+          <div class="admin-form-actions">
+            <button class="button button-primary" type="submit">Save gallery photo</button>
+            <button class="admin-secondary-button" type="reset">Clear form</button>
+          </div>
+          <p class="admin-form-hint" data-editing-label hidden>Editing an existing photo. Clear the form to add a new one.</p>
+        </form>
+        <div id="gallery-list" class="admin-items admin-gallery-items" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="offers-title">
+        <div class="admin-section-heading"><div><p class="eyebrow">PROMOTIONS</p><h2 id="offers-title">Offers</h2></div></div>
+        <form id="offers-form" class="admin-form admin-grid">
+          <label for="offer-title">Offer title</label>
+          <input id="offer-title" name="title" maxlength="80" required>
+          <label for="offer-label">Offer label</label>
+          <input id="offer-label" name="offer_label" maxlength="40" placeholder="e.g. 10% OFF" required>
+          <label class="admin-span" for="offer-description">Description</label>
+          <textarea class="admin-span" id="offer-description" name="description" rows="2" maxlength="300" required></textarea>
+          <label for="offer-start">Start date (optional)</label>
+          <input id="offer-start" name="start_date" type="date">
+          <label for="offer-end">End date (optional)</label>
+          <input id="offer-end" name="end_date" type="date">
+          <label class="admin-checkbox admin-span"><input name="active" type="checkbox" checked> Show offer on the website</label>
+          <div class="admin-form-actions admin-span">
+            <button class="button button-primary" type="submit">Save offer</button>
+            <button class="admin-secondary-button" type="reset">Clear form</button>
+          </div>
+          <p class="admin-form-hint admin-span" data-editing-label hidden>Editing an existing offer. Clear the form to add a new one.</p>
+        </form>
+        <div id="offers-list" class="admin-items" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
